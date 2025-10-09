@@ -569,13 +569,17 @@ body {
   display: grid;
   grid-template-columns: 2fr 1fr;
   grid-template-rows: 1fr 1fr 1fr;
+  grid-template-areas:
+    "projects skills"
+    "profile  resume"
+    "profile  contact";
   gap: 20px;
   height: 80vh;
 }
 
 /* Featured Projects Card */
 .featured-projects-card {
-  grid-row: 1 / 3;
+  grid-area: projects;
   background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><rect fill="%23333" width="600" height="400"/></svg>');
   background-size: cover;
   border-radius: 15px;
@@ -683,6 +687,7 @@ body {
 
 /* Skills Card */
 .skills-card {
+  grid-area: skills;
   background: linear-gradient(135deg, #6b73ff 0%, #9b59b6 100%);
   border-radius: 15px;
   padding: 30px;
@@ -700,8 +705,10 @@ body {
 }
 
 /* Experience Card */
-.experience-card {
-  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+/* Resume Card */
+.resume-card {
+  grid-area: resume;
+  background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
   border-radius: 15px;
   padding: 30px;
   color: white;
@@ -712,13 +719,14 @@ body {
   overflow: hidden;
 }
 
-.experience-card h2 {
+.resume-card h2 {
   font-size: 32px;
   font-weight: bold;
 }
 
 /* Contact Card */
 .contact-card {
+  grid-area: contact;
   background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
   border-radius: 15px;
   padding: 30px;
@@ -752,14 +760,127 @@ body {
 }
 
 /* Profile Card */
+/* Profile Card – redesigned to match screenshot */
 .profile-card {
-  grid-row: 3;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 15px;
-  padding: 25px;
+  grid-area: profile;
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 22px;
+  overflow: hidden;
   color: white;
-  text-align: center;
+  position: relative;
+}
+
+.profile-left {
+  position: relative;
+  background: linear-gradient(135deg, rgba(6, 33, 39, 0.9), rgba(1, 45, 55, 0.95));
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 20px;
+}
+
+.profile-left .profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+
+.profile-cta {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #ff6b35;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border: 2px solid rgba(255, 107, 53, 0.35);
+}
+
+.profile-right {
+  background: rgba(6, 58, 66, 0.9);
+  border-top-right-radius: 22px;
+  border-bottom-right-radius: 22px;
+  padding: 26px 28px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile-name {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.profile-flag {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.profile-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.metric {
+  display: grid;
+  gap: 6px;
+}
+
+.metric-label {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.metric-value {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.profile-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 6px 0 0 0;
+}
+
+.stat-list {
+  display: grid;
+  gap: 10px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+.stat-row .label {
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+.stat-row .value {
+  font-size: 26px;
+  font-weight: 800;
 }
 
 .profile-image {
@@ -818,6 +939,121 @@ body {
 
 .stat-value {
   font-weight: bold;
+}
+
+/* Profile Card: Contact Layout Variant */
+.profile-card.contact-layout {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, rgba(10, 28, 33, 0.95), rgba(20, 40, 46, 0.95));
+  border-radius: 22px;
+  padding: 32px 28px;
+}
+
+.profile-contact-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.profile-contact-header h2 {
+  font-size: 32px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.profile-accent-line {
+  height: 4px;
+  width: 96px;
+  background: #ff6b35;
+  border-radius: 2px;
+  margin: 10px auto 14px auto;
+}
+
+.profile-contact-subtext {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 16px 0 20px 0;
+}
+
+.contact-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+  transition: border-color 0.3s ease, transform 0.2s ease;
+}
+
+.contact-item:hover {
+  transform: translateY(-2px);
+}
+
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.contact-item h3 {
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.contact-link {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.contact-link:hover {
+  color: #ff6b35;
+}
+
+/* Icon color accents */
+.contact-item.email .contact-icon { background: rgba(255, 107, 53, 0.15); color: #ff6b35; }
+.contact-item.phone .contact-icon { background: rgba(39, 174, 96, 0.15); color: #27ae60; }
+.contact-item.location .contact-icon { background: rgba(231, 76, 60, 0.15); color: #e74c3c; }
+
+.profile-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 10px 0;
+}
+
+.profile-social-row {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.social-link {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.social-link:hover { color: #ff6b35; }
+
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
 }
 
 /* Work Experience Sidebar */
