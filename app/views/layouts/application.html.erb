@@ -23,6 +23,36 @@
   </head>
 
   <body>
-    <%= yield %>
+    <header class="main-header">
+      <nav class="navbar">
+        <div class="logo">
+          <span style="color: #ff6b35; font-weight: bold; font-size: 28px;">🏆</span>
+          <span style="margin-left: 10px; font-size: 20px; font-weight: bold;">PSA</span>
+          <span class="squash-tour" style="font-size: 12px; margin-left: 5px; opacity: 0.8;">SQUASH TOUR</span>
+        </div>
+        
+        <ul class="nav-menu">
+          <li><a href="#">News</a></li>
+          <li><a href="#">Rankings</a></li>
+          <li><a href="#">Tournaments</a></li>
+          <li><a href="#">Tickets</a></li>
+          <li><a href="#">Live Scores</a></li>
+          <li><a href="#">SQUASHTV</a></li>
+          <li class="dropdown">
+            <a href="#">PSA ▼</a>
+          </li>
+        </ul>
+        
+        <div class="nav-actions">
+          <a href="#" class="login-btn">LOGIN</a>
+          <button class="search-btn">🔍</button>
+          <button class="profile-btn">👤</button>
+        </div>
+      </nav>
+    </header>
+    
+    <main class="page-container">
+      <%= yield %>
+    </main>
   </body>
 </html>

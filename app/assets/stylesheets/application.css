@@ -8,3 +8,477 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: #012D37;
+  color: white;
+  min-height: 100vh;
+}
+
+/* Header and Navigation */
+.main-header {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  font-size: 24px;
+}
+
+.logo img {
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+}
+
+.squash-tour {
+  font-size: 14px;
+  margin-left: 5px;
+  opacity: 0.8;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.3s;
+}
+
+.nav-menu a:hover {
+  opacity: 0.8;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.login-btn {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.search-btn, .profile-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Main page layout */
+.page-container {
+  display: flex;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  gap: 20px;
+}
+
+.main-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+/* Featured section (left column) */
+.featured-section {
+  position: relative;
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%23333" width="400" height="300"/></svg>');
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  padding: 30px;
+  color: white;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.featured-label {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: bold;
+  width: fit-content;
+  margin-bottom: 20px;
+}
+
+.featured-section h1 {
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 30px;
+}
+
+.read-now-btn {
+  background: transparent;
+  border: 2px solid #ff6b35;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  width: fit-content;
+  transition: all 0.3s;
+}
+
+.read-now-btn:hover {
+  background: #ff6b35;
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.dot:first-child {
+  background: white;
+}
+
+.carousel-arrows {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  display: flex;
+  gap: 10px;
+}
+
+.arrow-left, .arrow-right {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.arrow-left:hover, .arrow-right:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Center content - Player card */
+.center-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.player-card {
+  background: linear-gradient(135deg, #1a3a5c 0%, #2d5a87 100%);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.player-image {
+  height: 200px;
+  background: linear-gradient(45deg, #ff6b35, #ff9068);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.player-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player-info {
+  padding: 25px;
+}
+
+.player-info h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.player-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.view-detail-btn {
+  width: 100%;
+  background: #ff6b35;
+  border: none;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.view-detail-btn:hover {
+  background: #e55a2b;
+}
+
+/* Right content sections */
+.right-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rankings-section, .tickets-section, .head-to-head-section {
+  height: 150px;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.rankings-section {
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), #4a90e2;
+}
+
+.tickets-section {
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), #8e44ad;
+}
+
+.head-to-head-section {
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), #27ae60;
+}
+
+.rankings-section h2, .tickets-section h2, .head-to-head-section h2 {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.rankings-arrow, .tickets-arrow, .head-to-head-arrow {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.rankings-arrow:hover, .tickets-arrow:hover, .head-to-head-arrow:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Sidebar */
+.sidebar {
+  width: 350px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  border-radius: 20px;
+  padding: 30px;
+  height: fit-content;
+}
+
+.sidebar-header h3 {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.sidebar-header h4 {
+  font-size: 16px;
+  opacity: 0.7;
+  margin-bottom: 30px;
+}
+
+.tournament-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.tournament-item {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+}
+
+.tournament-date {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.date-range {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.live-indicator {
+  background: #ff4757;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.days-to-go {
+  color: #ff6b35;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.tournament-item h4 {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.tournament-location {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tournament-location span:first-child {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.tournament-tier {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.bronze {
+  background: #cd7f32;
+  color: white;
+}
+
+.gold {
+  background: #ffd700;
+  color: #333;
+}
+
+.copper {
+  background: #b87333;
+  color: white;
+}
+
+.view-all-btn {
+  text-align: center;
+}
+
+.view-all-btn button {
+  background: transparent;
+  border: 2px solid #333;
+  color: #333;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.view-all-btn button:hover {
+  background: #333;
+  color: white;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .main-content {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .sidebar {
+    width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    flex-direction: column;
+  }
+  
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar {
+    width: 100%;
+  }
+  
+  .nav-menu {
+    display: none;
+  }
+}
