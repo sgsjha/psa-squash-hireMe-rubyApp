@@ -1,26 +1,61 @@
 <div class="portfolio-grid">
-  <!-- Featured Projects Section (Left, spans full height) -->
-  <div class="featured-projects-card">
+  <!-- Featured Projects Section (Carousel) -->
+  <div class="featured-projects-card" data-controller="projects-carousel">
     <div class="card-header">
       <span class="card-label">FEATURED PROJECTS</span>
     </div>
-    <h2>RACESYNC - FORMULA 1 FASTEST LAP SIMULATOR</h2>
-    <p class="project-description">Interactive web app with 650+ users and 100k+ Reddit views</p>
-    <div class="tech-tags">
-      <span>TypeScript</span>
-      <span>React.js</span>
-      <span>Next.js</span>
-      <span>Tailwind CSS</span>
-    </div>
-    <button class="view-project-btn">VIEW PROJECT</button>
-    <div class="carousel-dots">
-      <span class="dot active"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
+    <div class="projects-slides">
+      <div class="project-slide" data-projects-carousel-target="slide">
+        <h2>RACESYNC - FORMULA 1 FASTEST LAP SIMULATOR</h2>
+        <p class="project-description">Interactive web app with 650+ users and 100k+ Reddit views</p>
+        <div class="tech-tags">
+          <span>TypeScript</span>
+          <span>React.js</span>
+          <span>Next.js</span>
+          <span>Tailwind CSS</span>
+        </div>
+        <div class="project-links">
+          <a class="icon-link" href="https://github.com/sarthakjhaa11/racesync" target="_blank" rel="noopener" aria-label="GitHub"></a>
+          <a class="icon-link" href="https://racesync.app" target="_blank" rel="noopener" aria-label="Website">🔗</a>
+        </div>
+      </div>
+      <div class="project-slide" data-projects-carousel-target="slide">
+        <h2>STUDYSYNC - AI STUDY PLANNER</h2>
+        <p class="project-description">Smart study planner with spaced repetition and GPT-assisted notes.</p>
+        <div class="tech-tags">
+          <span>TypeScript</span>
+          <span>Next.js</span>
+          <span>Postgres</span>
+          <span>Tailwind</span>
+        </div>
+        <div class="project-links">
+          <a class="icon-link" href="https://github.com/sarthakjhaa11/studysync" target="_blank" rel="noopener" aria-label="GitHub"></a>
+          <a class="icon-link" href="https://studysync.app" target="_blank" rel="noopener" aria-label="Website">🔗</a>
+        </div>
+      </div>
+      <div class="project-slide" data-projects-carousel-target="slide">
+        <h2>DEVTRACKER - ISSUE DASHBOARD</h2>
+        <p class="project-description">Lightweight issue tracker with Kanban and GitHub sync.</p>
+        <div class="tech-tags">
+          <span>Ruby on Rails</span>
+          <span>Turbo</span>
+          <span>Stimulus</span>
+          <span>SQLite</span>
+        </div>
+        <div class="project-links">
+          <a class="icon-link" href="https://github.com/sarthakjhaa11/devtracker" target="_blank" rel="noopener" aria-label="GitHub"></a>
+          <a class="icon-link" href="#" target="_blank" rel="noopener" aria-label="Website">🔗</a>
+        </div>
+      </div>
     </div>
     <div class="carousel-nav">
-      <button class="nav-btn">‹</button>
-      <button class="nav-btn">›</button>
+      <button class="nav-btn" data-action="projects-carousel#prev">‹</button>
+      <button class="nav-btn" data-action="projects-carousel#next">›</button>
+    </div>
+    <div class="projects-dots">
+      <button class="projects-dot" data-projects-carousel-target="dot" data-index="0" data-action="projects-carousel#goto" aria-label="Slide 1"></button>
+      <button class="projects-dot" data-projects-carousel-target="dot" data-index="1" data-action="projects-carousel#goto" aria-label="Slide 2"></button>
+      <button class="projects-dot" data-projects-carousel-target="dot" data-index="2" data-action="projects-carousel#goto" aria-label="Slide 3"></button>
     </div>
   </div>
 
