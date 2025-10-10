@@ -11,6 +11,7 @@
 
 /* Import fonts */
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
 
 /* Reset and base styles */
 * {
@@ -837,6 +838,21 @@ body {
 .contact-card h2 {
   font-size: 32px;
   font-weight: bold;
+}
+
+/* Apply Anton font to specified card headings */
+.skills-card h2,
+.resume-card h2,
+.contact-card h2 {
+  font-family: 'Anton', Arial, Helvetica, sans-serif;
+  font-weight: 400; /* Anton Regular */
+}
+
+.card-full-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  text-indent: -9999px;
 }
 
 .card-arrow {
