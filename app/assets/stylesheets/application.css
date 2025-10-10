@@ -585,6 +585,15 @@ body {
   .sidebar {
     width: 300px;
   }
+
+  /* Experience card: revert to natural height and normal spacing on medium screens */
+  .work-experience-sidebar {
+    height: auto;
+  }
+  .experience-list {
+    justify-content: flex-start;
+    gap: 20px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -602,6 +611,16 @@ body {
   
   .nav-menu {
     display: none;
+  }
+
+  /* Experience card: full width, auto height and relaxed spacing on mobile */
+  .work-experience-sidebar {
+    width: 100%;
+    height: auto;
+  }
+  .experience-list {
+    justify-content: flex-start;
+    gap: 20px;
   }
 }
 
@@ -1281,7 +1300,10 @@ body {
   color: #333;
   border-radius: 20px;
   padding: 30px;
-  height: fit-content;
+  /* Match the grid column height so items can be spaced to fill */
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .work-experience-sidebar .sidebar-header h3 {
@@ -1299,7 +1321,10 @@ body {
 .experience-list {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  /* Fill the available height and distribute items */
+  flex: 1;
+  justify-content: space-evenly;
+  gap: 0;
 }
 
 .experience-item {
