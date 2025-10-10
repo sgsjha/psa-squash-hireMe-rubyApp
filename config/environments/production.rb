@@ -89,5 +89,7 @@ Rails.application.configure do
   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
 
   config.require_master_key = false
-  config.secret_key_base = ENV["SECRET_KEY_BASE"]
+  # Allow assets:precompile in Docker build stage using a non-secret dummy key.
+  # Runtime must still supply a real SECRET_KEY_BASE via environment.
+  config.secret_key_base = ENV["SECRET_KEY_BASE"] || ENV["SECRET_KEY_BASE_DUMMY"]
 end
