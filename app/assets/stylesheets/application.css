@@ -744,26 +744,59 @@ body {
 
 .projects-dot.active { background: #fff; }
 
-/* Skills Card */
+/* ---- Skills (rows, compact) ---- */
 .skills-card {
   grid-area: skills;
   background: linear-gradient(135deg, #6b73ff 0%, #9b59b6 100%);
   border-radius: 15px;
   padding: 30px;
-  color: white;
+  color: #fff;
   display: flex;
+  flex-direction: column;   /* Title on top, tags below */
   align-items: center;
-  justify-content: space-between;
-  position: relative;
-  overflow: hidden;
+  justify-content: flex-start;  /* start, not center */
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,.35);
+  overflow: hidden;         /* keep original size/clip */
 }
 
+/* reset any old absolute rules that might linger */
+.skills-card .skills-tags,
+.skills-card .tag {
+  position: static !important;
+}
+
+/* Title */
 .skills-card h2 {
-  font-size: 32px;
-  font-weight: bold;
+  margin: 0 0 12px;
+  font-size: 1.9rem;        /* keep bold PSA feel */
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  line-height: 1;
 }
 
-/* Experience Card */
+/* Tags container: neat rows */
+.skills-card .skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;            /* row x column spacing */
+  max-width: 95%;
+}
+
+.skills-card .tag {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 18px;        /* slightly tighter */
+  padding: 4px 9px;           /* smaller pill size */
+  font-size: 0.7rem;          /* smaller text */
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: blur(3px);
+}
+
+
+
 /* Resume Card */
 .resume-card {
   grid-area: resume;
@@ -773,15 +806,19 @@ body {
   color: white;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   position: relative;
   overflow: hidden;
+  min-height: 140px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.25);
 }
 
 .resume-card h2 {
-  font-size: 32px;
-  font-weight: bold;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
 }
+
 
 /* Contact Card */
 .contact-card {

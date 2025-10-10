@@ -136,10 +136,18 @@
   </div>
 
   <!-- Skills Section (Top Right) -->
-  <div class="skills-card">
-    <h2>SKILLS</h2>
-    <button class="card-arrow">→</button>
+<div class="skills-card">
+  <h2>SKILLS</h2>
+
+  <div class="skills-tags">
+    <% ["Ruby", "PHP", "HTML", "CSS", "Ruby on Rails",
+        "JavaScript", "SQL", "Firebase", "MongoDB", "DevOps",
+        "Java", "Tailwind CSS", "Git/GitHub"].each do |skill| %>
+      <span class="tag"><%= skill %></span>
+    <% end %>
   </div>
+</div>
+
 
   <!-- Resume Section (Middle Right) -->
   <div class="resume-card">
