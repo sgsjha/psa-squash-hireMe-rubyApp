@@ -20,6 +20,11 @@
   box-sizing: border-box;
 }
 
+/* Shared sizing variables */
+:root {
+  --side-card-min-h: 140px; /* Skills/Resume/Cover Letter min height for visual parity */
+}
+
 body {
   font-family: 'Arial', sans-serif;
   background: #012D37;
@@ -615,12 +620,22 @@ body {
 
   /* Experience card: full width, auto height and relaxed spacing on mobile */
   .work-experience-sidebar {
-    width: 100%;
+    width: 100% !important;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
     height: auto;
   }
   .experience-list {
     justify-content: flex-start;
     gap: 20px;
+  }
+
+  /* Equalize side card heights on small screens only */
+  .skills-card,
+  .resume-card,
+  .contact-card {
+    min-height: var(--side-card-min-h);
   }
 }
 
@@ -636,6 +651,21 @@ body {
     "profile  contact";
   gap: 20px;
   height: 80vh;
+}
+
+/* Stack cards vertically on small screens */
+@media (max-width: 768px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "projects"
+      "profile"
+      "skills"
+      "resume"
+      "contact";
+    height: auto;
+  }
 }
 
 /* Featured Projects Card */
